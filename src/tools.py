@@ -128,6 +128,24 @@ async def get_entity(entity_id: str) -> List[TextContent]:
         return [TextContent(type="text", text=f"获取实体时出错: {str(e)}")]
 
 @mcp.tool()
+async def get_areas() -> List[TextContent]:
+    """
+    获取 Home Assistant 实例的区域位置列表。
+    
+    提示:
+    - 用于查询所有已配置的区域位置（例如 'Living Room', 'Bedroom'）。
+    - 返回结果是包含所有区域对象的 JSON 列表字符串。
+    """
+    await ensure_connection()
+    try:
+        areas = await ha_client.get_areas()
+        return [TextContent(type="text", text=json.dumps(areas, ensure_ascii=False))]
+    except Exception as e:
+        return [TextContent(type="text", text=f"获取区域位置时出错: {str(e)}")]
+
+
+
+@mcp.tool()
 async def call_service(domain: str, service: str, service_data: str = "{}", target: str = "{}") -> List[TextContent]:
     """
     调用 Home Assistant 服务来控制设备。
