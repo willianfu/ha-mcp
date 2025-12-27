@@ -1,0 +1,110 @@
+homeassistant:
+  ws_url: ws://10.126.126.1:8123/api/websocket
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI1NmQ1OGE3MzMzNDI0MDQ3YmZiYjBiMDc3ZGUyNmM2YiIsImlhdCI6MTc2NjM4NDYyOCwiZXhwIjoyMDgxNzQ0NjI4fQ.3AzJBwqiR4OHkw0NJBV1rHwmp1-ZECcy4BgUJYxl68c
+  reconnect_interval: 5
+  timeout: 6
+mcp:
+  mode: http
+  http:
+    host: 0.0.0.0
+    port: 8000
+  sse:
+    host: 0.0.0.0
+    port: 8001
+domains:
+  light:
+    description: 灯光控制
+    actions:
+      turn_on: 开启灯光
+      turn_off: 关闭灯光
+      toggle: 切换灯光状态
+  switch:
+    description: 开关控制
+    actions:
+      turn_on: 开启开关
+      turn_off: 关闭开关
+      toggle: 切换开关状态
+  sensor:
+    description: 传感器 (只读)
+    actions: {}
+  binary_sensor:
+    description: 二元传感器 (只读)
+    actions: {}
+  climate:
+    description: 空调与温控
+    actions:
+      set_temperature: 设置温度
+      set_hvac_mode: 设置运行模式 (如 cool, heat, off)
+      set_fan_mode: 设置风速模式
+      turn_on: 开启空调
+      turn_off: 关闭空调
+  cover:
+    description: 窗帘与遮盖物
+    actions:
+      open_cover: 打开窗帘
+      close_cover: 关闭窗帘
+      stop_cover: 停止移动
+      set_cover_position: 设置窗帘位置 (0-100)
+  media_player:
+    description: 媒体播放器
+    actions:
+      turn_on: 开启播放器
+      turn_off: 关闭播放器
+      media_play: 播放
+      media_pause: 暂停
+      media_stop: 停止
+      volume_set: 设置音量
+      volume_mute: 静音
+  fan:
+    description: 风扇控制
+    actions:
+      turn_on: 开启风扇
+      turn_off: 关闭风扇
+      set_percentage: 设置风速百分比
+  lock:
+    description: 门锁控制
+    actions:
+      lock: 上锁
+      unlock: 解锁
+  vacuum:
+    description: 扫地机器人
+    actions:
+      start: 开始清扫
+      stop: 停止清扫
+      return_to_base: 返回充电座
+  button:
+    description: 按钮
+    actions:
+      press: 按下按钮
+  input_boolean:
+    description: 布尔输入 (虚拟开关)
+    actions:
+      turn_on: 开启
+      turn_off: 关闭
+      toggle: 切换
+  input_number:
+    description: 数字输入
+    actions:
+      set_value: 设置数值
+  input_select:
+    description: 下拉选择
+    actions:
+      select_option: 选择选项
+  input_text:
+    description: 文本输入
+    actions:
+      set_value: 设置文本内容
+  automation:
+    description: 自动化
+    actions:
+      trigger: 触发自动化
+      turn_on: 启用自动化
+      turn_off: 禁用自动化
+  script:
+    description: 脚本
+    actions:
+      turn_on: 运行脚本 (异步)
+  scene:
+    description: 场景
+    actions:
+      turn_on: 激活场景
